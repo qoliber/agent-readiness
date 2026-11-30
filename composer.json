@@ -1,8 +1,8 @@
 {
     "name": "qoliber/agent-readiness",
-    "description": "Public storefront discovery and search for agents on Magento.",
+    "description": "Qoliber Agent Readiness: public storefront discovery and search for agents on Magento.",
     "type": "magento2-module",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "MIT",
     "authors": [
         {
@@ -27,7 +27,7 @@
         "ai-agents"
     ],
     "require": {
-        "php": "^8.3",
+        "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
         "ext-json": "*",
         "ext-intl": "*",
         "ext-mbstring": "*",
@@ -51,5 +51,6 @@
         "exclude-from-classmap": [
             "Test/"
         ]
-    }
+    },
+    "minimum-stability": "stable"
 }
