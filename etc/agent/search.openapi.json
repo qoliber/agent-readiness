@@ -1,0 +1,39 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Storefront public search",
+        "version": "1.0.0",
+        "description": "Search public storefront products and pages by keyword."
+    },
+    "paths": {
+        "/.well-known/search": {
+            "get": {
+                "operationId": "searchPublicSite",
+                "summary": "Find public pages by keyword",
+                "parameters": [{
+                    "name": "q",
+                    "in": "query",
+                    "description": "Product name or keywords. Omit the parameter for usage instructions.",
+                    "schema": {"type": "string", "maxLength": 120}
+                }],
+                "responses": {
+                    "200": {
+                        "description": "Markdown with matching pages, a no-results message, or usage instructions.",
+                        "headers": {
+                            "Accept-Query": {"schema": {"type": "string", "const": "q"}}
+                        },
+                        "content": {"text/markdown": {"schema": {"type": "string"}}}
+                    },
+                    "400": {
+                        "description": "The query parameter was invalid.",
+                        "content": {"text/markdown": {"schema": {"type": "string"}}}
+                    },
+                    "503": {
+                        "description": "The search index exceeds the storefront's configured capacity.",
+                        "content": {"text/markdown": {"schema": {"type": "string"}}}
+                    }
+                }
+            }
+        }
+    }
+}

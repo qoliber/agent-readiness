@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <agent_readiness>
+            <general>
+                <enabled>0</enabled>
+            </general>
+            <search>
+                <enabled>0</enabled>
+                <webmcp>0</webmcp>
+            </search>
+        </agent_readiness>
+    </default>
+</config>

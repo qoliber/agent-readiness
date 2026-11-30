@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="agent_readiness" translate="label" sortOrder="240" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Agent Readiness</label>
+            <tab>general</tab>
+            <resource>Qoliber_AgentReadiness::configuration</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Discovery</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Agent Discovery</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Publish discovery for enabled public services in this store view.</comment>
+                </field>
+            </group>
+            <group id="search" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Public Search</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Public Search</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Enable for guest-accessible catalogs. Stores with restricted catalogs need a public eligibility integration before enabling search.</comment>
+                </field>
+                <field id="webmcp" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Homepage WebMCP</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Offer the public search tool in compatible browsers.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="robots" translate="label" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>Crawler Policy</label>
+                <field id="content_signal" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Content Signal</label>
+                    <backend_model>Qoliber\AgentReadiness\Model\Config\Backend\ContentSignal</backend_model>
+                    <comment>Enter comma-separated preferences, for example ai-train=no, search=yes, ai-input=yes. Leave blank to use the existing robots policy.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

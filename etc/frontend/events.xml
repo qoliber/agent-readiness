@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="layout_render_before">
+        <observer name="qoliber_agent_readiness_metadata" instance="Qoliber\AgentReadiness\Observer\AddDiscoveryMetadata"/>
+    </event>
+    <event name="controller_front_send_response_before">
+        <observer name="qoliber_agent_readiness_headers" instance="Qoliber\AgentReadiness\Observer\AddResponseHeaders"/>
+    </event>
+</config>

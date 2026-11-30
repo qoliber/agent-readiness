@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Qoliber\AgentReadiness\Model\Search\Index">
+        <arguments>
+            <argument name="providers" xsi:type="array">
+                <item name="catalog" xsi:type="object">Qoliber\AgentReadiness\Model\Search\Provider\Catalog</item>
+                <item name="cms" xsi:type="object">Qoliber\AgentReadiness\Model\Search\Provider\Cms</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Catalog\Model\Product\Action">
+        <plugin name="qoliber_agent_readiness_invalidate_search" type="Qoliber\AgentReadiness\Plugin\InvalidateSearchOnMassUpdate"/>
+    </type>
+</config>

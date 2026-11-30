@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Framework\App\RouterList">
+        <arguments>
+            <argument name="routerList" xsi:type="array">
+                <item name="qoliber_agent_readiness" xsi:type="array">
+                    <item name="class" xsi:type="string">Qoliber\AgentReadiness\Controller\Router</item>
+                    <item name="sortOrder" xsi:type="string">15</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Qoliber\AgentReadiness\Model\Discovery\Discovery">
+        <arguments>
+            <argument name="oauthMetadata" xsi:type="object">Qoliber\AgentReadiness\Model\Discovery\OAuthMetadata</argument>
+        </arguments>
+    </type>
+    <type name="Qoliber\AgentReadiness\Model\Discovery\OAuthMetadata">
+        <arguments>
+            <argument name="request" xsi:type="object">Magento\Framework\App\Request\Http</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Session\SessionStartChecker">
+        <plugin name="qoliber_agent_readiness_stateless" type="Qoliber\AgentReadiness\Plugin\StatelessSession"/>
+    </type>
+    <type name="Magento\Robots\Model\Robots">
+        <plugin name="qoliber_agent_readiness_robots" type="Qoliber\AgentReadiness\Plugin\RobotsPolicy"/>
+    </type>
+</config>
