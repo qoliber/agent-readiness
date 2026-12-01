@@ -75,7 +75,8 @@ class IndexTest extends TestCase
         $cache = $this->createMock(CacheInterface::class);
         $cache->method('load')->willReturn(false);
         $cache->expects(self::once())->method('save')->with(
-            self::isString(),
+            // isString() exists only from PHPUnit 11.5; Mage-OS 1.x and 2.x ship an older PHPUnit.
+            self::callback('is_string'),
             self::stringStartsWith('QOLIBER_AGENT_READINESS_INDEX_V1_4_'),
             [Index::CACHE_TAG],
             300

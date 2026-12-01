@@ -4,6 +4,11 @@ All notable changes to this module are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.0.2] - 2026-12-01
+
+### Fixed
+- The unit tests run on the PHPUnit versions that Mage-OS 1.x and 2.x install, not only on PHPUnit 11.5 and later
+
 ## [1.0.1] - 2026-11-30
 
 ### Fixed
